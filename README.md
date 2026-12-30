@@ -1,65 +1,33 @@
-# EduTrack - Online Course Enrollment System
+# EduTrack – Online Course Enrollment System
 
-Students can register, browse courses, add them to a cart, enroll and track status.
-Admins can manage courses and update enrollment status.
+EduTrack is a full-stack online course enrollment web application where students can browse courses publicly, register/login on demand to enroll, manage their cart, and track enrollment status, while admins manage courses and enrollments.
 
-## Tech stack
-React (Vite), Node.js, Express, MySQL, REST API, JWT
+## Live Demo
+- **Frontend:** https://thulasidhasan-hub.github.io/edutrack/
+- **Backend API:** https://edutrack-6wpl.onrender.com/api
+
+## Tech Stack
+- **Frontend:** React (deployed on GitHub Pages via `gh-pages`)
+- **Backend:** Node.js, Express, JWT authentication (deployed on Render)
+- **Database:** MySQL / TiDB Cloud
 
 ## Features
-- Register / Login (JWT), student and admin roles
-- Course add, view, edit, delete (admin), logo upload, free courses
-- Cart with total price
-- Enrollment with status: Enrolled, Learning, Completed, Cancelled
-- My Courses with remove option
-- Light / Dark / System theme, responsive layout
+- **Public Course Browsing:** View available courses, prices (free & paid), and remaining seats without logging in.
+- **On-Demand Authentication:** Register/Login modal triggered when users click **Add to cart** or **Login / Register**.
+- **Student Flow:** Add courses to cart, enroll, and view enrolled courses under **My Courses**.
+- **Admin Dashboard:** Add new courses (with image upload or auto-generated category icons) and manage/update student enrollment statuses.
 
-## Setup
-1. Run `edutrack-backend/schema.sql` in MySQL.
-2. Create `edutrack-backend/.env`:
+## API Endpoints
+- `POST /api/auth/register` & `POST /api/auth/login` – JWT authentication
+- `GET /api/courses` – Public course listing (`POST` for admin course creation)
+- `/api/cart` – Cart management
+- `/api/enrollments` – Enrollment creation and admin status updates
 
-```
-PORT=5000
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=course_enrollment
-JWT_SECRET=your_long_random_secret
-```
+## Local Setup
 
-3. Backend:
-
-```
+### 1. Backend
+```bash
 cd edutrack-backend
 npm install
-npm run dev
-```
-
-4. Frontend (new terminal):
-
-```
-cd edutrack-frontend
-npm install
-npm run dev
-```
-
-5. Open http://localhost:5173
-
-To make an admin, register and then run:
-
-```
-UPDATE users SET role = 'admin' WHERE email = 'your_email';
-```
-
-## API
-| Method | Endpoint | Access |
-|---|---|---|
-| POST | /api/auth/register, /api/auth/login | Public |
-| GET | /api/courses, /api/courses/:id | Public |
-| POST, PUT, DELETE | /api/courses, /api/courses/:id | Admin |
-| GET, POST | /api/cart | Student |
-| DELETE | /api/cart/:courseId | Student |
-| POST, GET | /api/enrollments | Student |
-| GET | /api/enrollments/:id | Student |
-| GET | /api/enrollments/all | Admin |
-| PUT | /api/enrollments/:id/status | Admin |
+# Configure .env with DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, DB_PORT, DB_SSL, and JWT_SECRET
+npm start
