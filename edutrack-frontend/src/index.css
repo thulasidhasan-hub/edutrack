@@ -1,0 +1,90 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #f8f9fd; --card: #fff; --text: #111827; --line: #e5e7f0; --accent: #4338ca;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0f1220; --card: #1a1f33; --text: #e8eaf6; --line: #2e3552; --accent: #a5b4fc;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  padding: 16px;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', sans-serif;
+}
+#root { width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+/* Mobile and login box */
+.card {
+  width: min(360px, 100%);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+/* Login / Register thavira matha pages desktop-la wide */
+.card:not(:has(input[type="password"])) { width: min(1100px, 100%); }
+
+h1 { margin: 0; color: var(--accent); }
+h2 { margin: 0; }
+label { display: flex; flex-direction: column; gap: 6px; }
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--text);
+}
+input[type="checkbox"] { width: auto; }
+.theme { width: auto; align-self: flex-end; margin-bottom: 12px; }
+button {
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4338ca, #7c3aed);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.link { background: none; color: var(--accent); }
+.error { margin: 0; color: #e5534b; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav button { flex: 1; }
+
+.course {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* Desktop: 3 cards */
+:has(> .course) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 16px;
+}
+:has(> .course) > :not(.course) { grid-column: 1 / -1; }
+
+/* Tablet: 2 cards */
+@media (max-width: 900px) {
+  :has(> .course) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Mobile: 1 card */
+@media (max-width: 600px) {
+  :has(> .course) { grid-template-columns: 1fr; }
+}
