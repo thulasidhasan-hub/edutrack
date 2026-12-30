@@ -13,15 +13,11 @@ EduTrack is a full-stack online course enrollment web application where students
 
 ## Features
 - **Public Course Browsing:** View available courses, prices (free & paid), and remaining seats without logging in.
+- **Search & Category Filtering:** Filter courses dynamically by category (`Web`, `Backend`, `Database`, `Programming`) and search by name.
+- **Course Details Expand:** Click any course card to view its category and full description.
 - **On-Demand Authentication:** Register/Login modal triggered when users click **Add to cart** or **Login / Register**.
 - **Student Flow:** Add courses to cart, enroll, and view enrolled courses under **My Courses**.
-- **Admin Dashboard:** Add new courses (with image upload or auto-generated category icons) and manage/update student enrollment statuses.
-
-## API Endpoints
-- `POST /api/auth/register` & `POST /api/auth/login` – JWT authentication
-- `GET /api/courses` – Public course listing (`POST` for admin course creation)
-- `/api/cart` – Cart management
-- `/api/enrollments` – Enrollment creation and admin status updates
+- **Admin Dashboard:** Add new courses (with image upload or auto-generated icons) and manage student enrollment statuses.
 
 ## Local Setup
 
